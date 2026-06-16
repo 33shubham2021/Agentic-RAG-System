@@ -1,0 +1,26 @@
+uv package manager - its opiniated, and follows a virtual environment 
+                    development approach
+                    written in rust, faster than other package managers
+uv init --python=3.12
+uv init --lib
+
+uv add ipykernel - creates new virtual environment for the project
+
+grok - for open sources LLM models, very fast responses,as it it a small LLM
+
+Types of tokens - reasoning token, 
+
+Streamlit - general light weight python framework, that allows you to build frontend frameworks
+            not good for production grade frontends
+
+
+use of config.py file 
+
+Docker 
+    docker compose up
+
+    uv sync
+    docker compose up --build
+    run the above 2 commands in prereq folder 
+
+
