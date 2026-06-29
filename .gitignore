@@ -219,3 +219,4 @@ __marimo__/
 
 # RAG Files upload directory
 RAG_Files
+chroma_db

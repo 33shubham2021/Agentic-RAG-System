@@ -8,12 +8,23 @@ import os
 from fastapi import UploadFile, File, Header
 from app.services.file_upload_service import check_file_size, get_upload_directory
 from app.services.file_upload_service import is_allowed_mime_type, get_file_extension,upload_file_in_directory 
+import app.services.rag_service as rag_service
 import magic
 
 import shutil
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1/rag", tags=["RAG Routes"])
+
+
+@router.get("/trigger")
+async def trigger():
+    """
+    Triggers the RAG pipelline build
+    """
+
+    return await rag_service.process_files()
+
 
 
 @router.post("/upload-file")

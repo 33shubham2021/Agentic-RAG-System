@@ -4,7 +4,7 @@ from pathlib import Path
 
 # Configuration
 MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB limit
-UPLOAD_DIR = Path("C:/Users/33shu/Documents/Coding/Agentic-RAG-System/RAG_Files")
+UPLOAD_DIR = Path("C:/Users/33shu/Documents/Coding/Agentic-RAG-System/RAG_Files/uploads")
 ALLOWED_MIME_TYPES = ["application/pdf", "text/plain"]
 
 
