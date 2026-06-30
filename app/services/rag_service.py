@@ -60,13 +60,7 @@ async def handle_file(path: Path) -> dict:
 
 
 async def is_file_stable(path: Path, check_interval: float = 0.3) -> bool:
-    """
-    Quick safety net: a file's size shouldn't change across a brief
-    window if the upload has actually finished. This is a single
-    snapshot check -- not the continuous debounce you'd want for slow,
-    multi-GB uploads -- but it's enough to dodge grabbing a half-written
-    file at the exact instant the endpoint happens to be hit.
-    """
+    """ Quick safety net """
     try:
         size_before = path.stat().st_size
     except FileNotFoundError:
@@ -83,6 +77,7 @@ async def is_file_stable(path: Path, check_interval: float = 0.3) -> bool:
 
 def process_file(path: Path) -> None:
     """Actual trigger of RAG pipeline"""
+    
     suffix = path.suffix.lower()
     if suffix == ".pdf":
         loader = PyPDFLoader(str(path))
